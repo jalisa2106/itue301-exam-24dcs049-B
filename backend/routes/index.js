@@ -1,0 +1,6 @@
+// Single route registry
+const r = require('express').Router();
+r.use('/auth', require('./auth'));
+r.use('/doctors', require('./doctors'));
+r.use('/appointments', require('./appointments'));
+module.exports = r;

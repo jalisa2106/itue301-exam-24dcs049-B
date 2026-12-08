@@ -1,0 +1,20 @@
+const express = require('express');
+const cors = require('cors');
+const config = require('./config');
+const requestId = require('./middleware/requestId');
+const requestLogger = require('./middleware/requestLogger');
+const rateLimiter = require('./middleware/rateLimiter');
+const notFound = require('./middleware/notFound');
+const errorHandler = require('./middleware/errorHandler');
+
+const app = express();
+app.use(requestId);
+app.use(requestLogger);
+app.use(cors({ origin: config.corsOrigins }));
+app.use(express.json({ limit: '100kb' }));
+app.use(rateLimiter({ windowMs: 60000, max: 200 }));
+app.get('/health', (req, res) => res.json({ status: 'ok' }));
+app.use('/api/v1', require('./routes'));
+app.use(notFound);
+app.use(errorHandler);
+module.exports = app;
