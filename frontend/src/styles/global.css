@@ -1,0 +1,27 @@
+@import './tokens.css';
+*{box-sizing:border-box}
+body{margin:0;font:var(--fs-md)/1.5 system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow-wrap:anywhere}
+h1{font-size:var(--fs-xl)} h2{font-size:var(--fs-lg);margin:0}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.shell{min-height:100vh;display:flex;flex-direction:column}
+main,.bar{width:100%;max-width:var(--page);margin:0 auto;padding:var(--s3)}
+main{flex:1} footer{text-align:center;color:var(--muted);padding:var(--s3);font-size:var(--fs-sm)}
+header{background:var(--surface);border-bottom:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--s2)}
+.brand{font-weight:700;color:var(--teal)}
+nav{display:none;width:100%;flex-direction:column;gap:var(--s2)} nav.open{display:flex}
+nav a{color:var(--ink);padding:var(--s2)} nav a.active{color:var(--teal);font-weight:700}
+.stack{display:grid;gap:var(--s3);grid-template-columns:minmax(0,1fr);align-content:start} .narrow{max-width:var(--form);margin:auto}
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--s2)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:var(--s3);box-shadow:var(--shadow)}
+.field{display:grid;gap:var(--s1)}
+input,select,.btn{font:inherit;min-height:var(--tap);border-radius:var(--radius);border:1px solid var(--line);padding:var(--s2) var(--s3);background:var(--surface);color:var(--ink);max-width:100%}
+.btn{background:var(--teal);color:var(--surface);cursor:pointer} .btn.secondary{background:var(--surface);color:var(--teal);border-color:var(--teal)}
+.btn:disabled{opacity:.6;cursor:wait}
+.badge{border-radius:var(--pill);padding:0 var(--s2);font-size:var(--fs-sm);color:var(--surface);background:var(--grey)}
+.badge.blue{background:var(--blue)} .badge.teal{background:var(--teal)} .badge.orange{background:var(--orange)} .badge.green{background:var(--green)}
+.skeleton{height:var(--s5);background:var(--line);border-radius:var(--radius)}
+.error{color:var(--danger)} .toast{position:fixed;bottom:var(--s3);left:var(--s3);right:var(--s3);margin:auto;max-width:var(--form)}
+dialog{border:0;border-radius:var(--radius);max-width:var(--form)}
+@media(min-width:640px){.menu{display:none}nav{display:flex;flex-direction:row;width:auto;align-items:center}}
+@media(min-width:1024px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

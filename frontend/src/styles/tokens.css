@@ -1,0 +1,5 @@
+/* Breakpoints: mobile <640, tablet 640-1023, laptop >=1024 */
+:root{--teal:#0f766e;--ink:#12302e;--muted:#52696a;--bg:#f6fafa;--surface:#fff;--line:#d5e4e3;--danger:#b42318;
+--blue:#1d4ed8;--orange:#b45309;--green:#15803d;--grey:#4b5563;
+--s1:.25rem;--s2:.5rem;--s3:1rem;--s5:2.5rem;--radius:.5rem;--pill:99rem;
+--fs-sm:.875rem;--fs-md:1rem;--fs-lg:1.25rem;--fs-xl:1.75rem;--shadow:0 1px 3px #0f766e1f;--page:64rem;--form:28rem;--tap:2.75rem}
